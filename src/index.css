@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "EB Garamond", Garamond, "Adobe Garamond Pro", Georgia, serif;
+  --font-serif: "EB Garamond", Garamond, "Adobe Garamond Pro", Georgia, serif;
+  --font-mono: "EB Garamond", Garamond, "Adobe Garamond Pro", Georgia, serif;
+}
+
+/* Dual-mode smooth navy & silver theme tokens */
+:root,
+:root[data-theme="dark"] {
+  --gm-bg: #0b1526;
+  --gm-bg-glow: rgba(38, 66, 112, 0.36);
+  --gm-header: rgba(13, 25, 45, 0.94);
+  --gm-surface: #112038;
+  --gm-surface-alt: #0d1a2f;
+  --gm-surface-elev: #172a47;
+  --gm-surface-back: #1b3156;
+  --gm-hover: #162946;
+  --gm-border: #233a5e;
+  --gm-border-sub: #1a2d4a;
+  --gm-border-strong: #c4d0df;
+  --gm-border-hover: #dce5f0;
+  --gm-ink: #eef2f7;
+  --gm-ink-2: #c5d2e2;
+  --gm-ink-3: #a4b5cc;
+  --gm-ink-muted: #8096b2;
+  --gm-accent: #dce5f0;
+  --gm-accent-hover: #eef2f7;
+  --gm-accent-ink: #0b1526;
+  --gm-accent-muted: #284066;
+  --gm-mark-bg: #21385c;
+  --gm-mark-hover: #2a4672;
+  --gm-mark-ink: #f1f5f9;
+  --gm-plate-bg: #e7ecf2;
+  --gm-plate-border: #2c466c;
+  --gm-plate-ink: #334b6e;
+  --gm-overlay: rgba(4, 9, 20, 0.72);
+  --gm-track: #365078;
+  --gm-scroll: #2b456d;
+  --gm-svg-secondary: #88a0bf;
+  --gm-svg-grid: #1a2d4a;
+  --gm-svg-band: #162945;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --gm-bg: #f4f6fa;
+  --gm-bg-glow: rgba(196, 209, 226, 0.45);
+  --gm-header: rgba(244, 246, 250, 0.94);
+  --gm-surface: #ffffff;
+  --gm-surface-alt: #edf2f7;
+  --gm-surface-elev: #e3eaf2;
+  --gm-surface-back: #132645;
+  --gm-hover: #eaf0f6;
+  --gm-border: #cbd5e1;
+  --gm-border-sub: #dce3ec;
+  --gm-border-strong: #1b3258;
+  --gm-border-hover: #0f1f38;
+  --gm-ink: #0f1f38;
+  --gm-ink-2: #1e3352;
+  --gm-ink-3: #3a5170;
+  --gm-ink-muted: #526885;
+  --gm-accent: #132645;
+  --gm-accent-hover: #1e3862;
+  --gm-accent-ink: #f8fafc;
+  --gm-accent-muted: #cbd5e1;
+  --gm-mark-bg: #dce5f0;
+  --gm-mark-hover: #c9d6e6;
+  --gm-mark-ink: #0f1f38;
+  --gm-plate-bg: #f8fafc;
+  --gm-plate-border: #cbd5e1;
+  --gm-plate-ink: #475d7a;
+  --gm-overlay: rgba(9, 19, 36, 0.56);
+  --gm-track: #b0c0d4;
+  --gm-scroll: #b6c4d6;
+  --gm-svg-secondary: #526885;
+  --gm-svg-grid: #dce3ec;
+  --gm-svg-band: #e3eaf2;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--gm-bg);
+    color: var(--gm-ink);
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    font-variant-numeric: lining-nums;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: radial-gradient(
+        ellipse 110% 60% at 50% -10%,
+        var(--gm-bg-glow),
+        transparent 68%
+      ),
+      var(--gm-bg);
+    color: var(--gm-ink);
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gm-border-hover);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    color: var(--gm-ink);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--gm-ink-muted);
+  }
+}
+
+.heading-serif {
+  font-family: var(--font-serif);
+}
+
+.heading-sans {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Smooth 3D flashcard flip */
+.flip-perspective {
+  perspective: 1200px;
+}
+
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Clean archival presentation for public-domain anatomical drawings mounted on silver paper */
+.atlas-plate {
+  mix-blend-mode: multiply;
+}
+
+/* Side drawer fade & slide animations */
+@keyframes gmFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gmSlideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.gm-fade-in {
+  animation: gmFadeIn 0.2s ease-out forwards;
+}
+
+.gm-slide-in-right {
+  animation: gmSlideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Accessible reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner,
+  body {
+    transition: none;
+  }
+  .gm-fade-in,
+  .gm-slide-in-right {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Dual-mode range slider */
+input[type="range"].mono-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--gm-track);
+  border-radius: 1px;
+  outline: none;
+}
+
+input[type="range"].mono-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--gm-accent);
+  border: 2px solid var(--gm-surface);
+  box-shadow: 0 0 0 1px var(--gm-accent);
+  cursor: pointer;
+}
+
+input[type="range"].mono-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--gm-accent);
+  border: 2px solid var(--gm-surface);
+  box-shadow: 0 0 0 1px var(--gm-accent);
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbars for reading drawers */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--gm-scroll);
+  border-radius: 3px;
+}
